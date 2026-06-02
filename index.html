@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Онлайн форум - Платформа для обсуждений и общения">
+    <title>FORUM BY GANIBET | Студенческий Онлайн Форум</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <div class="brand-side">
+                <div class="logo"><i class="fas fa-comments"></i> FORUM BY GANIBET</div>
+                <p class="subtitle">Главная площадка Бишкека и Оша: обсуждай, делись, регистрируйся</p>
+            </div>
+            
+            <div class="auth-bar" id="authBar">
+                </div>
+        </div>
+    </header>
+
+    <main class="forum-layout container">
+        
+        <section class="feed-section">
+            
+            <div class="create-post-box">
+                <h3><i class="fas fa-pen-fancy"></i> Создать новую ветку обсуждения</h3>
+                <form id="newPostForm">
+                    <input type="text" id="postTitle" placeholder="Какое событие или тему обсуждаем?..." required>
+                    <textarea id="postContent" rows="3" placeholder="Расскажите подробнее, укажите дату, локацию или задайте вопрос студентам..." required></textarea>
+                    <div class="form-footer">
+                        <select id="postCategory">
+                            <option value="💡 Флудилка">💡 Флудилка</option>
+                            <option value="💻 Учеба & IT">💻 Учеба & IT</option>
+                            <option value="🎮 Игры & Спорт">🎮 Игры & Спорт</option>
+                        </select>
+                        <button type="submit" class="btn-post">Опубликовать топик</button>
+                    </div>
+                </form>
+                <div class="form-overlay-lock" id="formLock">
+                    <p><i class="fas fa-lock"></i> Чтобы создать обсуждение, пожалуйста, <a href="#" id="lockAuthLink">войдите в аккаунт</a></p>
+                </div>
+            </div>
+
+            <div class="posts-feed" id="postsFeed"></div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-box info-box">
+                <h3><i class="fas fa-chart-bar"></i> Статистика портала</h3>
+                <ul class="stats-list">
+                    <li><span>Всего живых веток:</span> <strong id="totalThreads">0</strong></li>
+                    <li><span>Студентов онлайн:</span> <strong style="color: #2ecc71;">342</strong></li>
+                    <li><span>Регион покрытия:</span> <strong>KG (Бишкек / Ош)</strong></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-box">
+                <h3><i class="fas fa-bullhorn"></i> Закрепленные правила</h3>
+                <ol class="rules-list">
+                    <li>Писать строго по делу ивентов.</li>
+                    <li>Уважать участников в комментах.</li>
+                    <li>Для публикации нужно войти в профиль.</li>
+                </ol>
+            </div>
+        </aside>
+
+    </main>
+
+    <div class="post-modal-overlay" id="authModal">
+        <div class="post-modal-box auth-box">
+            <button class="post-modal-close" id="closeAuthModal">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLoginBtn">Вход</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn">Регистрация</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Ваш никнейм</label>
+                    <input type="text" id="loginUsername" placeholder="Например, @ganibet_student" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-auth-submit">Войти в профиль</button>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label>Придумайте никнейм</label>
+                    <input type="text" id="regUsername" placeholder="Например, @beka_312" required>
+                </div>
+                <div class="form-group">
+                    <label>Создайте пароль</label>
+                    <input type="password" id="regPassword" placeholder="Минимум 4 символа" required>
+                </div>
+                <button type="submit" class="btn-auth-submit">Создать аккаунт</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="post-modal-overlay" id="postModal">
+        <div class="post-modal-box">
+            <button class="post-modal-close" id="closePostModal">&times;</button>
+            
+            <div class="modal-post-header">
+                <span class="modal-badge" id="modalBadge">Категория</span>
+                <span id="modalAuthor">Автор</span>
+            </div>
+            
+            <h2 id="modalTitle">Заголовок темы</h2>
+            
+            <div class="modal-main-text">
+                <p id="modalFullText">Тут будет описание...</p>
+            </div>
+            
+            <div class="comments-section">
+                <h4><i class="far fa-comments"></i> Обсуждение темы (<span id="modalCommentsCount">0</span>)</h4>
+                
+                <div class="comments-list" id="modalCommentsList"></div>
+                
+                <form id="addCommentForm" class="add-comment-form">
+                    <textarea id="commentText" rows="2" placeholder="Напишите ваш ответ в ветку..." required></textarea>
+                    <button type="submit" class="btn-comment">Ответить</button>
+                </form>
+                
+                <div class="comment-lock-box" id="commentLock">
+                    <p><i class="fas fa-lock"></i> Чтобы оставлять ответы, <a href="#" id="commentAuthLink">войдите в аккаунт</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 FORUM BY GANIBET. Авторизация, сессии и базы данных подключены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
